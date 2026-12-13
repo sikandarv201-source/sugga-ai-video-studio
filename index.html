@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="hi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090d1b">
+  <title>Sugga AI Video Studio</title>
+  <style>
+    :root{color-scheme:dark;--bg:#080c19;--panel:#111a2d;--muted:#9ba9c4;--line:#26334d;--purple:#765cff;--cyan:#48d9e8}
+    *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 20% 0%,#202454 0,transparent 40%),var(--bg);color:#f5f7ff;font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
+    .wrap{max-width:980px;margin:auto;padding:24px 16px 56px}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:38px}
+    .brand{display:flex;align-items:center;gap:11px;font-weight:850;letter-spacing:.11em}.logo{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(135deg,var(--purple),var(--cyan));font-size:22px;box-shadow:0 8px 30px #6557ef55}
+    .pill{font-size:11px;color:#9bf1dc;border:1px solid #2b655b;border-radius:999px;padding:7px 10px;letter-spacing:.08em}
+    .hero{text-align:center;margin:0 auto 28px;max-width:720px}.eyebrow{color:#9d9cff;font-size:12px;letter-spacing:.2em;font-weight:800}.hero h1{font-size:clamp(32px,7vw,56px);line-height:1.05;margin:12px 0;background:linear-gradient(90deg,#fff,#a6a1ff,#70e5ed);color:transparent;background-clip:text}.hero p{color:var(--muted);line-height:1.6;margin:0}
+    .panel{background:linear-gradient(145deg,#151f35ed,#0f1729ed);border:1px solid var(--line);border-radius:22px;padding:clamp(16px,4vw,28px);box-shadow:0 24px 80px #0005}
+    label{display:block;font-size:14px;font-weight:700;margin:0 0 10px}.hint{color:var(--muted);font-size:12px;font-weight:400}
+    textarea,select,input{width:100%;border:1px solid #30405e;background:#0b1324;color:#f6f7ff;border-radius:13px;padding:14px;font:inherit;outline:none}
+    textarea{min-height:145px;resize:vertical;line-height:1.55}textarea:focus,select:focus,input:focus{border-color:#8272ff;box-shadow:0 0 0 3px #7660ff22}
+    .row{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:17px}.field{min-width:0}
+    .btn{width:100%;border:0;border-radius:14px;padding:15px 18px;margin-top:20px;background:linear-gradient(100deg,#765cff,#4b82e9 60%,#24b9c9);color:white;font-size:16px;font-weight:800;cursor:pointer;box-shadow:0 10px 28px #665cff40}.btn:disabled{opacity:.55;cursor:wait}
+    .status{display:none;margin-top:18px;padding:15px;border:1px solid var(--line);border-radius:14px;background:#0a1325;color:#c6d2e8;line-height:1.5}.status.show{display:block}.spinner{display:inline-block;width:14px;height:14px;border:2px solid #53617a;border-top-color:#a99cff;border-radius:50%;animation:spin .8s linear infinite;vertical-align:-2px;margin-right:8px}@keyframes spin{to{transform:rotate(360deg)}}
+    .videoBox{display:none;margin-top:18px}.videoBox video{width:100%;max-height:520px;border-radius:15px;background:#000}.download{display:inline-flex;margin-top:12px;color:#9debf0;font-weight:750;text-decoration:none;padding:10px 14px;border:1px solid #27636b;border-radius:11px}
+    .notice{margin-top:18px;color:#aab6cb;font-size:12px;line-height:1.65}.notice strong{color:#f4d58a}.footer{text-align:center;color:#687895;font-size:12px;margin-top:24px}
+    .access{margin-top:15px;padding-top:15px;border-top:1px solid var(--line)}.access input{margin-top:8px}
+    @media(max-width:560px){.row{grid-template-columns:1fr}.top{margin-bottom:28px}.wrap{padding-top:17px}.pill{font-size:9px}}
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header class="top">
+      <div class="brand"><div class="logo">✦</div><span>SUGGA AI</span></div>
+      <span class="pill">TEXT TO VIDEO STUDIO</span>
+    </header>
+    <section class="hero">
+      <div class="eyebrow">YOUR IDEAS. MOVING PICTURES.</div>
+      <h1>Create AI Videos</h1>
+      <p>अपनी कल्पना को शब्दों में लिखें और AI से cinematic वीडियो बनाएं। हिंदी और English prompts दोनों इस्तेमाल कर सकते हैं।</p>
+    </section>
+    <section class="panel">
+      <label for="prompt">आपका वीडियो कैसा दिखना चाहिए? <span class="hint"> / Describe your scene</span></label>
+      <textarea id="prompt" maxlength="1800" placeholder="उदाहरण: बर्फ से ढके हिमालय के ऊपर सूर्योदय, बादलों के बीच उड़ता हुआ सुनहरा ड्रैगन, cinematic camera movement, realistic details..."></textarea>
+      <div class="row">
+        <div class="field">
+          <label for="aspect">वीडियो का आकार</label>
+          <select id="aspect"><option value="16:9">Landscape — YouTube (16:9)</option><option value="9:16">Portrait — Reels/Shorts (9:16)</option></select>
+        </div>
+        <div class="field">
+          <label for="resolution">Resolution</label>
+          <select id="resolution"><option value="480p">480p — कम खर्च</option><option value="720p">720p — बेहतर गुणवत्ता</option></select>
+        </div>
+      </div>
+      <div class="access">
+        <label for="accessCode">Private access code <span class="hint">(अगर वेबसाइट के मालिक ने सेट किया हो)</span></label>
+        <input id="accessCode" type="password" placeholder="अपना access code डालें (नहीं है तो खाली छोड़ें)" autocomplete="off">
+      </div>
+      <button class="btn" id="generate">✦ Generate AI Video</button>
+      <div class="status" id="status" role="status" aria-live="polite"></div>
+      <div class="videoBox" id="videoBox">
+        <video id="video" controls playsinline></video>
+        <a class="download" id="download" href="#" target="_blank" rel="noopener">↓ MP4 वीडियो खोलें / डाउनलोड करें</a>
+      </div>
+      <div class="notice"><strong>ध्यान दें:</strong> हर सफल generation पर Replicate की AI सेवा शुल्क ले सकती है। यह वेबसाइट मुफ्त unlimited GPU नहीं देती। वीडियो की उपलब्धता और कीमत मॉडल/सेवा के अनुसार बदल सकती है।</div>
+    </section>
+    <div class="footer">Sugga AI Video Studio · Built for mobile and desktop</div>
+  </main>
+<script>
+const $ = id => document.getElementById(id);
+const btn = $("generate"), statusBox = $("status"), videoBox = $("videoBox");
+const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
+function showStatus(html){statusBox.innerHTML=html;statusBox.classList.add("show")}
+function headers(){return {"Content-Type":"application/json","x-sugga-access-code":$("accessCode").value.trim()}}
+btn.addEventListener("click", async () => {
+  const prompt=$("prompt").value.trim();
+  videoBox.style.display="none"; $("video").removeAttribute("src");
+  if(prompt.length<8){showStatus("कृपया कम से कम 8 अक्षरों का prompt लिखें।");return}
+  btn.disabled=true; btn.textContent="कृपया प्रतीक्षा करें...";
+  showStatus('<span class="spinner"></span> AI वीडियो जॉब शुरू हो रहा है...');
+  try{
+    const start=await fetch("/api/generate",{method:"POST",headers:headers(),body:JSON.stringify({prompt,aspect:$("aspect").value,resolution:$("resolution").value})});
+    const job=await start.json();
+    if(!start.ok) throw new Error(job.error||"Generation शुरू नहीं हो पाया.");
+    showStatus('<span class="spinner"></span> वीडियो बन रहा है। इसमें कुछ मिनट लग सकते हैं। इस पेज को खुला रखें।');
+    let finished=false;
+    for(let i=0;i<120;i++){
+      await sleep(5000);
+      const r=await fetch("/api/status?id="+encodeURIComponent(job.id),{headers:headers()});
+      const s=await r.json();
+      if(!r.ok) throw new Error(s.error||"Status प्राप्त नहीं हुआ.");
+      if(s.status==="succeeded" && s.videoUrl){
+        $("video").src=s.videoUrl;$("download").href=s.videoUrl;videoBox.style.display="block";
+        showStatus("✓ आपका वीडियो तैयार है! नीचे वीडियो देखें या MP4 लिंक खोलें।");finished=true;break;
+      }
+      if(s.status==="failed"||s.status==="canceled") throw new Error(s.error||"वीडियो नहीं बन पाया। नया prompt आजमाएं।");
+      showStatus('<span class="spinner"></span> वीडियो तैयार हो रहा है… स्थिति: '+s.status);
+    }
+    if(!finished) showStatus("वीडियो अभी भी बन रहा हो सकता है। कृपया थोड़ी देर बाद दोबारा कोशिश करें। आपका जॉब ID: "+job.id);
+  }catch(e){showStatus("⚠️ "+(e.message||"कुछ गलत हुआ।"))}
+  finally{btn.disabled=false;btn.textContent="✦ Generate AI Video"}
+});
+</script>
+</body>
+</html>
